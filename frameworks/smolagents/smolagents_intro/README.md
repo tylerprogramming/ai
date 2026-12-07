@@ -31,4 +31,6 @@ python "05 - gradio image gen.py"   # opens the Gradio app at http://127.0.0.1:7
 
 The file names contain spaces, so keep the quotes.
 
+Use Python 3.11 or newer. Pillow 13 has no known security advisories (12.3 has 62 in OSV) and needs Python 3.11, so on Python 3.10 pip falls back to Pillow 12.3.
+
 > **Note:** Updated for smolagents 1.26 (`HfApiModel` is now `InferenceClientModel`, `ManagedAgent` was removed, E2B uses `executor_type="e2b"`) and huggingface_hub 1.x; the code may differ slightly from the video.
