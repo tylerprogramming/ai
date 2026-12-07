@@ -4,7 +4,8 @@ smolagents[toolkit,litellm,e2b]>=1.26,<2
 huggingface-hub>=1.33,<2
 gradio>=6.30,<7
 gradio-client>=2.7,<3
-pillow>=12.3,<13
+pillow>=13.0,<14 ; python_version >= "3.11"
+pillow>=12.3,<13 ; python_version < "3.11"
 requests>=2.34,<3
 markdownify>=1.2,<2
 python-dotenv>=1.0,<2
