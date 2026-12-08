@@ -36,7 +36,7 @@ The main components of the Day04 Crew project are located in the `src/day_04` di
 - `config/tasks.yaml`: Specifies the tasks to be performed by the agents.
 - `crew.py`: Sets up the CrewAI workflow and integrates agents and tasks.
 - `main.py`: The entry point of the application, orchestrating the entire process.
-- `tools.py`: Contains custom tools used by the agents, such as web scraping and file operations.
+- `tools/custom_tool.py`: Defines `CustomSerperDevTool`, which searches Serper's news endpoint for the past day (needs `SERPER_API_KEY`). The researcher agent pairs it with `ScrapeWebsiteTool` from `crewai_tools`.
 
 ## Running the Project
 
@@ -50,13 +50,12 @@ This command initializes the Day04 Crew, assembling the agents and assigning the
 
 ## Understanding Your Crew
 
-The Day04 Crew consists of multiple AI agents, each with unique roles:
+The Day04 Crew has two AI agents, defined in `config/agents.yaml`:
 
-1. News Researcher: Gathers and summarizes relevant news articles.
-2. Data Analyst: Analyzes the collected news data for trends and insights.
-3. Report Writer: Compiles the analysis into a comprehensive report.
+1. Researcher (`researcher`): searches the past day's news on the topic with `CustomSerperDevTool` and can open articles with `ScrapeWebsiteTool`.
+2. Reporting Analyst (`reporting_analyst`): turns the research into a detailed markdown report with each article's title, summary, URL and image.
 
-These agents collaborate on a series of tasks defined in `config/tasks.yaml`, leveraging their collective skills to produce a final news analysis report.
+They run sequentially through the two tasks in `config/tasks.yaml` (`research_task`, then `reporting_task`). The topic is set in `main.py` (`'ai agents'`).
 
 ## Output
 
