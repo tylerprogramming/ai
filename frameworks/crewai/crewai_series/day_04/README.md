@@ -36,7 +36,7 @@ The main components of the Day04 Crew project are located in the `src/day_04` di
 - `config/tasks.yaml`: Specifies the tasks to be performed by the agents.
 - `crew.py`: Sets up the CrewAI workflow and integrates agents and tasks.
 - `main.py`: The entry point of the application, orchestrating the entire process.
-- `tools.py`: Contains custom tools used by the agents, such as web scraping and file operations.
+- `tools/custom_tool.py`: Defines `CustomSerperDevTool`, which searches Serper's news endpoint for the past day (needs `SERPER_API_KEY`). The researcher agent pairs it with `ScrapeWebsiteTool` from `crewai_tools`.
 
 ## Running the Project
 
