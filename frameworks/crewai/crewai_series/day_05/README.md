@@ -32,11 +32,12 @@ poetry install
 
 The main components of the Day05 Crew project are located in the `src/day_05` directory:
 
-- `config/agents.yaml`: Defines the AI agents and their roles (e.g., Content Strategist, Writer, Editor).
+- `config/agents.yaml`: Defines the two AI agents and their roles (Researcher, Reporting Analyst).
 - `config/tasks.yaml`: Specifies the tasks to be performed by the agents.
 - `crew.py`: Sets up the CrewAI workflow and integrates agents and tasks.
 - `main.py`: The entry point of the application, orchestrating the entire process.
-- `tools.py`: Contains custom tools used by the agents, such as content research and SEO analysis.
+- `MyFlow.py`: The Flow version: picks a trending topic, runs the crew on it, saves the report and picks the most important story.
+- `tools/custom_tool.py`: Defines `CustomSerperDevTool`, which searches Serper's news endpoint for the past day (needs `SERPER_API_KEY`). The researcher agent pairs it with `ScrapeWebsiteTool` from `crewai_tools`.
 
 ## Running the Project
 
