@@ -50,13 +50,12 @@ This command initializes the Day04 Crew, assembling the agents and assigning the
 
 ## Understanding Your Crew
 
-The Day04 Crew consists of multiple AI agents, each with unique roles:
+The Day04 Crew has two AI agents, defined in `config/agents.yaml`:
 
-1. News Researcher: Gathers and summarizes relevant news articles.
-2. Data Analyst: Analyzes the collected news data for trends and insights.
-3. Report Writer: Compiles the analysis into a comprehensive report.
+1. Researcher (`researcher`): searches the past day's news on the topic with `CustomSerperDevTool` and can open articles with `ScrapeWebsiteTool`.
+2. Reporting Analyst (`reporting_analyst`): turns the research into a detailed markdown report with each article's title, summary, URL and image.
 
-These agents collaborate on a series of tasks defined in `config/tasks.yaml`, leveraging their collective skills to produce a final news analysis report.
+They run sequentially through the two tasks in `config/tasks.yaml` (`research_task`, then `reporting_task`). The topic is set in `main.py` (`'ai agents'`).
 
 ## Output
 
