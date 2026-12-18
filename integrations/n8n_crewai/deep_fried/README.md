@@ -23,30 +23,31 @@ crewai install
 
 **Add your `OPENAI_API_KEY` to a `.env` file.** Both agents run on `gpt-5.4-mini`. When the flow runs inside `../app.py`, the `.env` in `n8n_crewai/` described in `../README.md` is used (it also holds `N8N_SHARED_SECRET`). For a run from this folder, a `.env` here works too; `.gitignore` already excludes it.
 
-- Modify `src/deep_fried/config/agents.yaml` to define your agents
-- Modify `src/deep_fried/config/tasks.yaml` to define your tasks
-- Modify `src/deep_fried/crew.py` to add your own logic, tools and specific args
-- Modify `src/deep_fried/main.py` to add custom inputs for your agents and tasks
+- `src/deep_fried/main.py`: the flow (`DeepFriedFlow`), its state (the feedback fields n8n sends), the sample feedback and `kickoff(data=None)`
+- `src/deep_fried/crews/deep_fried_crew/`: `deep_fried_crew.py` plus `config/agents.yaml` and `config/tasks.yaml`
 
 ## Running the Project
 
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+The normal way is through n8n: start `python app.py` in the parent folder and point the n8n HTTP Request node at it, as described in `../README.md`.
+
+To run the flow once with the sample feedback in `main.py` (no n8n, no Flask), from this folder:
 
 ```bash
-crewai run
+crewai install
+uv run python -c "from deep_fried.main import kickoff; print(kickoff())"
 ```
 
-This command initializes the deep_fried Crew, assembling the agents and assigning them tasks as defined in your configuration.
+It appends the feedback to `log.txt` in the current folder and prints the reply email.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+`crewai run` starts the same `kickoff` script (`deep_fried.main:kickoff`, this is a `type = "flow"` project), but the script passes the returned reply to `sys.exit()`, so after the reply is generated it exits with status 1 and crewai prints "An error occurred while running the flow".
 
 ## Understanding Your Crew
 
-The deep_fried Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+The `DeepFriedResponseCrew` runs two tasks in order: `response_generator` writes a funny, light-hearted reply from `arrival_rating`, `comments`, `feedback`, `overall` and `timestamp`, and `response_checker` checks that it is both. Both agents use `gpt-5.4-mini` (`config/agents.yaml`).
 
 ## Support
 
-For support, questions, or feedback regarding the {{crew_name}} Crew or crewAI.
+For support, questions, or feedback regarding crewAI.
 
 - Visit our [documentation](https://docs.crewai.com)
 - Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
