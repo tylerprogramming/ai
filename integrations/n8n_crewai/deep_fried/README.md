@@ -1,10 +1,10 @@
-# {{crew_name}} Crew
+# deep_fried Flow
 
-Welcome to the {{crew_name}} Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+This is the CrewAI Flow behind the n8n + CrewAI example in the parent folder. `../app.py` (a small Flask API that n8n calls) imports `kickoff(data)` from `src/deep_fried/main.py` for every customer-feedback request. The flow appends the request to `log.txt`, then one agent writes a funny, light-hearted reply email and a second agent checks it. Setup for the whole project, including the n8n node, is in [`../README.md`](../README.md).
 
 ## Installation
 
-Ensure you have Python >=3.10 <=3.13 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+Ensure you have Python >=3.10 <3.14 installed on your system (the range in `pyproject.toml`). This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
 
 First, if you haven't already, install uv:
 
@@ -21,7 +21,7 @@ crewai install
 
 ### Customizing
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+**Add your `OPENAI_API_KEY` to a `.env` file.** Both agents run on `gpt-5.4-mini`. When the flow runs inside `../app.py`, the `.env` in `n8n_crewai/` described in `../README.md` is used (it also holds `N8N_SHARED_SECRET`). For a run from this folder, a `.env` here works too; `.gitignore` already excludes it.
 
 - Modify `src/deep_fried/config/agents.yaml` to define your agents
 - Modify `src/deep_fried/config/tasks.yaml` to define your tasks
