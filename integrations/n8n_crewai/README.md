@@ -67,7 +67,7 @@ The generated reply is in `sample_result.response` of the response. Each request
 ```bash
 cd deep_fried
 crewai install
-crewai run
+uv run python -c "from deep_fried.main import kickoff; print(kickoff())"
 ```
 
-This runs the flow once with sample feedback.
+This runs the flow once with the sample feedback in `deep_fried/src/deep_fried/main.py` and prints the reply. `crewai run` also works, but it ends with "An error occurred while running the flow" (exit status 1) after the reply is printed, because the `kickoff` script passes the reply to `sys.exit()`; see `deep_fried/README.md`.
