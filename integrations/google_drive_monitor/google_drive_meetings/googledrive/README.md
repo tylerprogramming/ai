@@ -1,10 +1,10 @@
-# {{crew_name}} Crew
+# googledrive Flow
 
-Welcome to the {{crew_name}} Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+This is the CrewAI Flow behind the Google Drive monitor in the parent folder. `../drive_monitor.py` imports `kickoff()` from `src/googledrive/main.py` for every new file it downloads. The flow asks `gpt-5.4-mini` what kind of file it is from the file name. A meeting goes to the meeting-minutes crew (the `.wav` is transcribed with `gpt-transcribe`); anything else is parsed as a PDF with LlamaParse and goes to the contract-management crew. The result is saved to Airtable. Setup for the whole project is in [`../README.md`](../README.md).
 
 ## Installation
 
-Ensure you have Python >=3.10 <3.13 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+Ensure you have Python >=3.10 <3.14 installed on your system (the range in `pyproject.toml`). This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
 
 First, if you haven't already, install uv:
 
@@ -21,7 +21,7 @@ crewai install
 
 ### Customizing
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+**Put these keys in a `.env` file (see `.env.example`):** `OPENAI_API_KEY` (file typing, transcription and both crews run on OpenAI), `LLAMA_API_KEY` (LlamaParse), `AIRTABLE_API_KEY`, `AIRTABLE_BASE_ID` and `AIRTABLE_TABLE_NAME` (table with columns `file_name`, `final_summary`, `telegram_message`). `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are only read by `../telegram_messaging.py`, which `../drive_monitor.py` uses. `main.py` calls `load_dotenv()`, which searches upward from `src/googledrive/`, so a `.env` in this folder or the one in the parent folder described in `../README.md` is found.
 
 - Modify `src/googledrive/config/agents.yaml` to define your agents
 - Modify `src/googledrive/config/tasks.yaml` to define your tasks
