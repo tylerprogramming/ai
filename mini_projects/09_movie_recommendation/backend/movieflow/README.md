@@ -1,6 +1,6 @@
-# {{crew_name}} Crew
+# movieflow
 
-Welcome to the {{crew_name}} Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+The CrewAI Flow behind the Movie Recommendation backend. The Flask API in `../app.py` imports `kickoff()` from `src/movieflow/main.py` and passes it the uploaded image or the text query sent to `POST /api/recommendations`.
 
 ## Installation
 
@@ -23,11 +23,6 @@ crewai install
 
 **Add your `OPENAI_API_KEY` into the `.env` file**
 
-- Modify `src/movieflow/config/agents.yaml` to define your agents
-- Modify `src/movieflow/config/tasks.yaml` to define your tasks
-- Modify `src/movieflow/crew.py` to add your own logic, tools and specific args
-- Modify `src/movieflow/main.py` to add custom inputs for your agents and tasks
-
 ## Running the Project
 
 This flow is not run on its own with `crewai run`: the Flask API in `backend/` imports
@@ -39,17 +34,17 @@ python app.py
 
 See `../README.md` for the full setup (Weaviate, dataset, frontend).
 
-## Understanding Your Crew
+## What the flow does
 
-The movieflow Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+`MovieFlow` has one step, `recommend_movies`, that searches the local Weaviate `MovieMM` collection:
 
-## Support
+- **Text query:** BM25 keyword search (`../weaviate_search.py`).
+- **Uploaded image:** CLIP `near_image` search against the movie posters (`../weaviate_image_search.py`).
 
-For support, questions, or feedback regarding the {{crew_name}} Crew or crewAI.
+It returns the top 5 movies with title, year, rating, overview and the poster as a data URL. If the request has neither a query nor an image, `kickoff()` returns `None` and the API answers 400.
 
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+## Files
 
-Let's create wonders together with the power and simplicity of crewAI.
+- `src/movieflow/main.py`: `MovieState`, `MovieFlow` and `kickoff(request_files, request_form)`.
+- `pyproject.toml`: `crewai[tools]>=1.15,<2` and `weaviate-client>=4.23,<5`.
+- `src/movieflow/crews/poem_crew/` and `src/movieflow/tools/custom_tool.py`: unused CrewAI template scaffolding. Nothing imports them.
