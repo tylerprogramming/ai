@@ -4,24 +4,15 @@ The CrewAI Flow behind the Movie Recommendation backend. The Flask API in `../ap
 
 ## Installation
 
-Ensure you have Python >=3.10 <=3.13 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
-
-First, if you haven't already, install uv:
+Use Python 3.10 to 3.13 (`pyproject.toml`: `>=3.10,<3.14`). The backend's requirements cover this flow (`crewai[tools]`, `weaviate-client`), so there is no separate `crewai install` step. From `backend/`:
 
 ```bash
-pip install uv
+pip install -r requirements.txt
 ```
 
-Next, navigate to your project directory and install the dependencies:
+### API keys
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-
-### Customizing
-
-**Add your `OPENAI_API_KEY` into the `.env` file**
+None. The flow makes no LLM call: text search is BM25, and image search uses the `multi2vec-clip` container from `../../_weaviate-docker/`, which runs CLIP locally. The `X-OpenAI-Api-Key` header the Weaviate scripts send is a placeholder.
 
 ## Running the Project
 
